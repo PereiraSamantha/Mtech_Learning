@@ -1,0 +1,27 @@
+;Even or Odd numbers
+DATA SEGMENT
+    A DB 06H
+    B DB 09H
+    MAX DB ?
+DATA ENDS
+
+CODE SEGMENT
+ASSUME CS:CODE, DS:DATA
+
+START:
+    MOV AX, DATA
+    MOV DS, AX
+
+    MOV AL, A
+    CMP AL, B
+    JAE STORE
+    MOV AL, B
+
+STORE:
+    MOV MAX, AL
+
+    MOV AH, 4CH
+    INT 21H
+
+CODE ENDS
+END START

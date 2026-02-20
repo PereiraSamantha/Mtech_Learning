@@ -1,0 +1,28 @@
+;Sum of natural numbers
+DATA SEGMENT
+    N DB 05H
+    SUM DB 00H
+DATA ENDS
+
+CODE SEGMENT
+ASSUME CS:CODE, DS:DATA
+
+START:
+    MOV AX, DATA
+    MOV DS, AX
+
+    MOV CL, N
+    MOV AL, 00H
+
+LOOP1:
+    ADD AL, CL
+    DEC CL
+    JNZ LOOP1
+
+    MOV SUM, AL
+
+    MOV AH, 4CH
+    INT 21H
+
+CODE ENDS
+END START

@@ -1,0 +1,23 @@
+;Subtraction of two numbers
+DATA SEGMENT
+    A DB 09H
+    B DB 04H
+    RES DB ?
+DATA ENDS
+
+CODE SEGMENT
+ASSUME CS:CODE, DS:DATA
+
+START:
+    MOV AX, DATA
+    MOV DS, AX
+
+    MOV AL, A
+    SUB AL, B
+    MOV RES, AL
+
+    MOV AH, 4CH
+    INT 21H
+
+CODE ENDS
+END START
